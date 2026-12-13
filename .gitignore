@@ -1,0 +1,4 @@
+# 公開不要な元動画・参照画像・OS自動生成ファイル
+flow_refs/
+.DS_Store
+AGENTS.md

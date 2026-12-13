@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>複利の雪だるま — ウィンターチャレンジ</title>
+    <meta name="theme-color" content="#1d74d8" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="複利の雪だるま" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" type="image/png" sizes="192x192" href="images/icon-192.png" />
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800;900&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css?v=21" />
+  </head>
+  <body>
+    <div class="snow-bg" aria-hidden="true"></div>
+
+    <!-- どの画面でも上に出るボタン -->
+    <nav class="topbar">
+      <button type="button" class="nav-pill home-button" id="home-button" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h5v-6h3v6h5V9.5" />
+        </svg>
+        <span>Home</span>
+      </button>
+      <button type="button" class="nav-pill sound-button" id="sound-button" aria-pressed="true" aria-label="音">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9.5h4L13 5v14l-5-4.5H4z" />
+          <path class="wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" />
+          <path class="mute" d="M16.5 9.5l5 5M21.5 9.5l-5 5" />
+        </svg>
+        <span class="sound-label">ON</span>
+      </button>
+    </nav>
+
+    <!-- ① Home: どちらの競技を選ぶか -->
+    <section class="screen home" id="home">
+      <header class="hero-header">
+        <p class="hero-badge">WINTER SNOWBALL GAMES</p>
+        <h1>複利の雪だるま</h1>
+      </header>
+
+      <div class="stadium-frame home-frame">
+        <canvas id="home-scene" class="scene home-scene"></canvas>
+      </div>
+
+      <div class="picks">
+        <button type="button" class="pick plus" data-side="plus">
+          <span class="pick-art">
+            <img src="images/plus_stand.png" alt="積立てキャラクター" />
+          </span>
+          <span class="pick-body">
+            <span class="pick-tag">PLUS</span>
+            <span class="pick-title">積立て</span>
+            <span class="pick-desc">雪玉を投げて大きく育てよう</span>
+          </span>
+        </button>
+
+        <button type="button" class="pick minus" data-side="minus">
+          <span class="pick-art">
+            <img src="images/minus_stand.png" alt="借金の返済キャラクター" />
+          </span>
+          <span class="pick-body">
+            <span class="pick-tag">MINUS</span>
+            <span class="pick-title">借金の返済</span>
+            <span class="pick-desc">スコップで雪だるまを削り切ろう</span>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ② 数字を入れる（選んだ側だけ出す） -->
+    <section class="screen input" id="input" hidden>
+      <div class="panel plus" id="plus-panel" hidden>
+        <div class="panel-head">
+          <img class="panel-chara" src="images/plus_stand.png" alt="積立てキャラクター" />
+          <div>
+            <p class="panel-tag">PLUS CHALLENGE</p>
+            <h2>積立て</h2>
+          </div>
+        </div>
+        <div class="fields">
+          <label class="field">
+            <span class="name">現在の評価額</span>
+            <span class="box amount-box">
+              <input id="plus-present" class="amount" type="text" inputmode="none" readonly value="" placeholder="0" />
+              <i>円</i>
+            </span>
+          </label>
+          <label class="field">
+            <span class="name">年利回り</span>
+            <span class="box">
+              <input id="plus-rate" type="text" inputmode="decimal" autocomplete="off" value="0.0" placeholder="0.0" />
+              <i>%</i>
+            </span>
+          </label>
+          <label class="field">
+            <span class="name">毎月の積立て額</span>
+            <span class="box amount-box">
+              <input id="plus-monthly" class="amount" type="text" inputmode="none" readonly value="0" placeholder="0" />
+              <i>円</i>
+            </span>
+          </label>
+          <label class="field">
+            <span class="name">積立て年数</span>
+            <span class="box">
+              <input id="plus-years" type="text" inputmode="decimal" autocomplete="off" value="0" placeholder="0" />
+              <i>年</i>
+            </span>
+          </label>
+        </div>
+        <button type="button" class="start-button" data-action="start">
+          <span class="start-icon" aria-hidden="true">▶</span> START
+        </button>
+      </div>
+
+      <div class="panel minus" id="minus-panel" hidden>
+        <div class="panel-head">
+          <img class="panel-chara" src="images/minus_stand.png" alt="借金の返済キャラクター" />
+          <div>
+            <p class="panel-tag">MINUS CHALLENGE</p>
+            <h2>借金の返済</h2>
+          </div>
+        </div>
+        <div class="fields">
+          <label class="field">
+            <span class="name">借金の総額</span>
+            <span class="box amount-box">
+              <input id="minus-debt" class="amount" type="text" inputmode="none" readonly value="0" placeholder="0" />
+              <i>円</i>
+            </span>
+          </label>
+          <label class="field">
+            <span class="name">年の金利</span>
+            <span class="box">
+              <input id="minus-rate" type="text" inputmode="decimal" autocomplete="off" value="0.0" placeholder="0.0" />
+              <i>%</i>
+            </span>
+          </label>
+          <label class="field">
+            <span class="name">毎月の返済額</span>
+            <span class="box amount-box">
+              <input id="minus-monthly" class="amount" type="text" inputmode="none" readonly value="0" placeholder="0" />
+              <i>円</i>
+            </span>
+          </label>
+          <label class="field">
+            <span class="name">返済年数</span>
+            <span class="box">
+              <input id="minus-years" type="text" inputmode="decimal" autocomplete="off" value="0" placeholder="0" />
+              <i>年</i>
+            </span>
+          </label>
+        </div>
+        <button type="button" class="start-button" data-action="start">
+          <span class="start-icon" aria-hidden="true">▶</span> START
+        </button>
+      </div>
+    </section>
+
+    <!-- ③ アニメーション → 終わったら結果 -->
+    <section class="screen stage" id="stage" hidden>
+      <div class="stadium-frame scene-wrap">
+        <dl class="scoreboard">
+          <div class="score-cell">
+            <dt id="hud-rate-name">RATE</dt>
+            <dd id="hud-rate">0.0%</dd>
+          </div>
+          <div class="score-cell">
+            <dt id="hud-monthly-name">MONTHLY</dt>
+            <dd id="hud-monthly">0円</dd>
+          </div>
+          <div class="score-cell">
+            <dt>TIME</dt>
+            <dd id="hud-time">0か月</dd>
+          </div>
+          <div class="score-cell main">
+            <dt id="hud-balance-name">SNOWBALL</dt>
+            <dd id="hud-balance">0円</dd>
+          </div>
+        </dl>
+        <canvas id="scene" class="scene"></canvas>
+      </div>
+
+      <div class="result" id="result" hidden aria-live="polite">
+        <div class="result-top">
+          <div class="result-chara-wrap">
+            <canvas id="result-chara-canvas" class="result-chara" aria-label="ゴール結果のキャラクター"></canvas>
+          </div>
+          <div class="result-summary">
+            <p class="result-badge" id="result-badge"></p>
+            <p class="result-label" id="result-label"></p>
+            <p class="result-value" id="result-value"></p>
+          </div>
+        </div>
+        <dl class="breakdown" id="result-breakdown"></dl>
+        <div class="result-actions">
+          <button type="button" class="sub-button" id="stage-edit">数字を変える</button>
+          <button type="button" class="start-button" id="stage-again">もう一度</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 金額を入れるテンキー（金額の欄を押すと出る） -->
+    <div class="keypad" id="keypad" role="dialog" aria-label="金額の入力" hidden>
+      <p class="keypad-name" id="keypad-name"></p>
+      <p class="keypad-display"><output id="keypad-value">0</output><span>円</span></p>
+      <p class="keypad-reading" id="keypad-reading"></p>
+      <div class="keypad-keys">
+        <button type="button" tabindex="-1" data-key="7">7</button>
+        <button type="button" tabindex="-1" data-key="8">8</button>
+        <button type="button" tabindex="-1" data-key="9">9</button>
+        <button type="button" tabindex="-1" data-key="oku" class="unit">億</button>
+        <button type="button" tabindex="-1" data-key="4">4</button>
+        <button type="button" tabindex="-1" data-key="5">5</button>
+        <button type="button" tabindex="-1" data-key="6">6</button>
+        <button type="button" tabindex="-1" data-key="man" class="unit">万</button>
+        <button type="button" tabindex="-1" data-key="1">1</button>
+        <button type="button" tabindex="-1" data-key="2">2</button>
+        <button type="button" tabindex="-1" data-key="3">3</button>
+        <button type="button" tabindex="-1" data-key="back" class="edit">1字消す</button>
+        <button type="button" tabindex="-1" data-key="0">0</button>
+        <button type="button" tabindex="-1" data-key="00">00</button>
+        <button type="button" tabindex="-1" data-key="000">000</button>
+        <button type="button" tabindex="-1" data-key="clear" class="edit">全部消す</button>
+        <button type="button" tabindex="-1" data-key="ok" class="ok">決定</button>
+      </div>
+    </div>
+
+    <script src="calc.js?v=2"></script>
+    <script src="keypad.js?v=2"></script>
+    <script src="sound.js?v=20"></script>
+    <script src="snow.js?v=19"></script>
+    <script src="app.js?v=21"></script>
+  </body>
+</html>
