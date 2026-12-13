@@ -15,12 +15,19 @@
     return Math.round(value).toLocaleString('ja-JP') + '円';
   }
 
-  // 「◯年◯か月」の書き方（0の部分は省く）
+  // 「◯年◯か月」の書き方（結果表示用：0の部分は省く）
   function span(totalMonths) {
     var y = Math.floor(totalMonths / 12);
     var m = totalMonths % 12;
     if (y === 0) return m + 'か月';
     if (m === 0) return y + '年';
+    return y + '年' + m + 'か月';
+  }
+
+  // HUDのTIME枠用: 枠幅がブレないよう常に「◯年◯か月」（例: 0年9か月、10年0か月）で表記
+  function hudSpan(totalMonths) {
+    var y = Math.floor(totalMonths / 12);
+    var m = totalMonths % 12;
     return y + '年' + m + 'か月';
   }
 
@@ -345,7 +352,7 @@
       happy: job.happy,
       money: yen,
       onMonth: function (row) {
-        $('hud-time').textContent = span(row.month);
+        $('hud-time').textContent = hudSpan(row.month);
         $('hud-balance').textContent = yen(row.balance);
       },
       onEnd: function (kind, last) {

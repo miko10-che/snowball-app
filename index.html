@@ -17,7 +17,7 @@
       href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800;900&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css?v=21" />
+    <link rel="stylesheet" href="style.css?v=22" />
   </head>
   <body>
     <div class="snow-bg" aria-hidden="true"></div>
@@ -168,7 +168,13 @@
     <!-- ③ アニメーション → 終わったら結果 -->
     <section class="screen stage" id="stage" hidden>
       <div class="stadium-frame scene-wrap">
-        <dl class="scoreboard">
+        <dl class="scoreboard scoreboard-main">
+          <div class="score-cell main">
+            <dt id="hud-balance-name">SNOWBALL</dt>
+            <dd id="hud-balance">0円</dd>
+          </div>
+        </dl>
+        <dl class="scoreboard scoreboard-sub">
           <div class="score-cell">
             <dt id="hud-rate-name">RATE</dt>
             <dd id="hud-rate">0.0%</dd>
@@ -177,13 +183,9 @@
             <dt id="hud-monthly-name">MONTHLY</dt>
             <dd id="hud-monthly">0円</dd>
           </div>
-          <div class="score-cell">
+          <div class="score-cell time-cell">
             <dt>TIME</dt>
-            <dd id="hud-time">0か月</dd>
-          </div>
-          <div class="score-cell main">
-            <dt id="hud-balance-name">SNOWBALL</dt>
-            <dd id="hud-balance">0円</dd>
+            <dd id="hud-time">0年0か月</dd>
           </div>
         </dl>
         <canvas id="scene" class="scene"></canvas>
@@ -238,6 +240,6 @@
     <script src="keypad.js?v=2"></script>
     <script src="sound.js?v=20"></script>
     <script src="snow.js?v=19"></script>
-    <script src="app.js?v=21"></script>
+    <script src="app.js?v=22"></script>
   </body>
 </html>

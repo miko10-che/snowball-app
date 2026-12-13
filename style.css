@@ -535,18 +535,26 @@ button {
   position: relative;
 }
 
-/* 冬季オリンピック電光スコアボード風 HUD */
+/* 冬季オリンピック電光スコアボード風 HUD（右上＝主金額固定／右下＝条件＆TIME固定） */
 .scoreboard {
   position: absolute;
-  top: 12px;
-  left: 12px;
   z-index: 2;
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 8px;
   max-width: calc(100% - 24px);
   margin: 0;
   pointer-events: none;
+}
+
+.scoreboard-main {
+  top: 12px;
+  right: 12px;
+}
+
+.scoreboard-sub {
+  bottom: 12px;
+  right: 12px;
 }
 
 .score-cell {
@@ -557,6 +565,11 @@ button {
   color: #ffffff;
   box-shadow: 0 6px 16px rgba(10, 25, 55, 0.28);
   backdrop-filter: blur(6px);
+  white-space: nowrap;
+}
+
+.score-cell.time-cell {
+  min-width: 112px;
 }
 
 .score-cell.main {
@@ -586,20 +599,29 @@ button {
 
 @media (max-width: 520px) {
   .scoreboard {
-    top: 8px;
-    left: 8px;
     gap: 5px;
     max-width: calc(100% - 16px);
+  }
+  .scoreboard-main {
+    top: 8px;
+    right: 8px;
+  }
+  .scoreboard-sub {
+    bottom: 8px;
+    right: 8px;
   }
   .score-cell {
     padding: 3px 8px;
     border-radius: 9px;
   }
+  .score-cell.time-cell {
+    min-width: 82px;
+  }
   .score-cell dt {
-    font-size: 0.58rem;
+    font-size: 0.56rem;
   }
   .score-cell dd {
-    font-size: 0.92rem;
+    font-size: 0.88rem;
   }
 }
 
