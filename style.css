@@ -569,7 +569,11 @@ button {
 }
 
 .score-cell.time-cell {
-  min-width: 112px;
+  width: 162px;
+}
+
+.score-cell.time-cell dd {
+  text-align: right;
 }
 
 .score-cell.main {
@@ -615,7 +619,7 @@ button {
     border-radius: 9px;
   }
   .score-cell.time-cell {
-    min-width: 82px;
+    width: 112px;
   }
   .score-cell dt {
     font-size: 0.56rem;
