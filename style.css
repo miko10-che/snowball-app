@@ -576,6 +576,12 @@ button {
   text-align: right;
 }
 
+.time-months {
+  display: inline-block;
+  width: 2.15ch;
+  text-align: right;
+}
+
 .score-cell.main {
   border-color: var(--gold);
 }

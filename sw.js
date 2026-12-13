@@ -1,15 +1,15 @@
 // 複利の雪だるま — PWA Service Worker（オフライン動作＆自動アップデート対応）
-var CACHE_NAME = 'snowball-app-v23';
+var CACHE_NAME = 'snowball-app-v24';
 
 var PRECACHE_URLS = [
   './',
   './index.html',
-  './style.css?v=23',
+  './style.css?v=24',
   './calc.js?v=2',
   './keypad.js?v=2',
   './sound.js?v=20',
   './snow.js?v=19',
-  './app.js?v=22',
+  './app.js?v=24',
   './manifest.json',
   './images/icon-192.png',
   './images/icon-512.png',

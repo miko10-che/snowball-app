@@ -24,11 +24,12 @@
     return y + '年' + m + 'か月';
   }
 
-  // HUDのTIME枠用: 枠幅がブレないよう常に「◯年◯か月」（例: 0年9か月、10年0か月）で表記
-  function hudSpan(totalMonths) {
+  // HUDのTIME枠用: 年とか月の位置がズレないよう月数欄を2桁固定幅で更新
+  function setHudTime(totalMonths) {
     var y = Math.floor(totalMonths / 12);
     var m = totalMonths % 12;
-    return y + '年' + m + 'か月';
+    $('hud-time-y').textContent = String(y);
+    $('hud-time-m').textContent = String(m);
   }
 
   // 欄の文字を数として読む（3桁ごとのカンマ・全角の数字も読める）
@@ -352,7 +353,7 @@
       happy: job.happy,
       money: yen,
       onMonth: function (row) {
-        $('hud-time').textContent = hudSpan(row.month);
+        setHudTime(row.month);
         $('hud-balance').textContent = yen(row.balance);
       },
       onEnd: function (kind, last) {
